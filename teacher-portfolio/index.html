@@ -1,15 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ky">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Gulzada Zhorobekova — Teacher Portfolio</title>
+<meta name="description" content="Жоробекова Гулзада — башталгыч класстардын мугалими, С. Атамбеков атындагы орто мектеби (Кадыралы айылы, Ак-Талаа району). 23 жылдык педагогикалык тажрыйба, методика, сабактар, сыйлыктар. «Жылдын мыкты мугалими — 2027».">
+<meta name="author" content="Жоробекова Гулзада Эсенбаевна">
+<meta name="theme-color" content="#6d8d3b">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ky_KG">
+<meta property="og:title" content="Жоробекова Гулзада — мугалимдин портфолиосу">
+<meta property="og:description" content="«Ар бир бала — өзүнчө дүйнө.» Башталгыч класстардын мугалиминин педагогикалык портфолиосу.">
+<meta property="og:image" content="images/teacher.webp">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/teacher.webp" type="image/webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<a class="skip-link" href="#main">Негизги мазмунга өтүү</a>
+
+<!-- ===== Icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="18" cy="8" r="2.4"/><path d="M15.6 13.2c2.6.3 4.9 2.3 4.9 4.8"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 22V11"/><path d="M12 11C12 7 9 4 4 4c0 4 3 7 8 7Z"/><path d="M12 14c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/><path d="M5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6Z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3.5 3.5 0 0 0 6 6.5v.2A3.5 3.5 0 0 0 4 13a3.5 3.5 0 0 0 3 5.4A3 3 0 0 0 12 20V5a2.5 2.5 0 0 0-2.5-2Z"/><path d="M14.5 3A3.5 3.5 0 0 1 18 6.5v.2a3.5 3.5 0 0 1 2 6.3 3.5 3.5 0 0 1-3 5.4A3 3 0 0 1 12 20"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3h4v2.5a1.5 1.5 0 1 0 3 0V3h4v7h-2.5a1.5 1.5 0 1 0 0 3H21v8h-7v-2.5a1.5 1.5 0 1 0-3 0V21H3v-7h2.5a1.5 1.5 0 1 0 0-3H3V3h7Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3c.4.5.5 1 .5 1.4 0 .8-1.3 1.3-3 1.3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3 9-9"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.6 7 22l5-3 5 3-1.2-8.4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17M6 5v17"/><path d="m4 6 8-4 8 4"/><circle cx="12" cy="9" r="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  </defs>
+</svg>
 
 <div class="leaf-deco" aria-hidden="true">
   <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
@@ -21,96 +73,394 @@
   </svg>
 </div>
 
-<header class="nav">
-  <div class="logo">
-    <span class="name">Gulzada Zhorobekova</span>
-    <span class="tag">Teacher &bull; Mentor &bull; Lifelong Learner</span>
+<!-- ===== NAV ===== -->
+<header class="nav-wrap" id="siteHeader">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Башкы бетке">
+      <span class="name">Gulzada Zhorobekova</span>
+      <span class="tag">Мугалим &bull; Насаатчы &bull; Өмүр бою изденүүчү</span>
+    </a>
+    <nav aria-label="Негизги меню" class="nav-desktop">
+      <a href="#about">Мен жөнүндө</a>
+      <a href="#philosophy">Философия</a>
+      <a href="#journey">Кесиптик жол</a>
+      <a href="#methods">Методика</a>
+      <a href="#lessons">Сабактар</a>
+      <a href="#awards">Сыйлыктар</a>
+    </nav>
+    <a class="btn nav-cta" href="#contact">
+      <svg class="i" aria-hidden="true"><use href="#i-send"/></svg>
+      Байланышуу
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Менюну ачуу">
+      <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
   </div>
-  <nav>
-    <a class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#resources">Resources</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Contact</a>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Толук меню" hidden>
+    <a href="#top">Башкы бет</a>
+    <a href="#about">Мен жөнүндө</a>
+    <a href="#philosophy">Педагогикалык философия</a>
+    <a href="#journey">Кесиптик жол</a>
+    <a href="#methods">Окутуу методикасы</a>
+    <a href="#lessons">Сабактар жана материалдар</a>
+    <a href="#students">Окуучулардын ийгиликтери</a>
+    <a href="#digital">Санарип мугалим</a>
+    <a href="#awards">Сыйлыктар жана сертификаттар</a>
+    <a href="#goals">Келечектеги максаттар</a>
+    <a href="#contact">Байланыш</a>
   </nav>
-  <a class="btn" href="#contact">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2Z"/></svg>
-    Get in Touch
-  </a>
 </header>
 
-<section class="hero">
+<main id="main">
+
+<!-- ===== A. HERO ===== -->
+<section class="hero" id="top" aria-labelledby="heroName">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
 
   <div class="left">
-    <h1>Жоробекова<span>Гулзада</span></h1>
-    <p>Башталгыч класстын мугалими <b>C.Атамбеков</b> атындагы орто мектеби</p>
+    <span class="badge">
+      <svg class="i i-gold" aria-hidden="true"><use href="#i-award"/></svg>
+      <span data-bind="competitionLabel">Жылдын мыкты мугалими — 2027</span>
+    </span>
+    <h1 id="heroName">Жоробекова<span>Гулзада</span></h1>
+    <ul class="hero-meta">
+      <li><b data-bind="professionalTitle">Башталгыч класстардын мугалими</b></li>
+      <li><span data-bind="schoolName">С. Атамбеков атындагы орто мектеби</span>, <span data-bind="schoolLocation">Кадыралы айылы, Ак-Талаа району</span></li>
+    </ul>
+    <blockquote class="credo">
+      <p class="credo-head" data-bind="pedagogicalCredo.headline">Ар бир бала — өзүнчө дүйнө.</p>
+      <p class="credo-text" data-bind="pedagogicalCredo.text">Баланын жүрөгүнө жол табуу, анын жөндөмүн ачуу жана өзүнө болгон ишенимин бекемдөө — менин мугалимдик миссиям.</p>
+    </blockquote>
+    <div class="actions">
+      <a class="btn" href="#about">
+        Портфолиону кароо
+        <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <a class="btn secondary" href="cv.html" id="cvButton">
+        <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+        Резюме (CV)
+      </a>
+    </div>
+    <dl class="proof">
+      <div><dt><span data-bind="teachingExperience.years">23</span> жыл</dt><dd>педагогикалык тажрыйба</dd></div>
+      <div><dt data-count="certificates">23</dt><dd>сыйлык жана жетишкендик</dd></div>
+      <div><dt><span data-bind="teachingExperience.since">2004</span></dt><dd>жылдан бери ушул мектепте</dd></div>
+    </dl>
   </div>
 
   <div class="right">
-    <img src="images/teacher.png" alt="Portrait illustration of Gulzada Zhorobekova">
-    <div class="quote">
-      <span class="mark">&ldquo;</span>
-      <p>Education is not the filling of a pail, but the lighting of a fire.</p>
-      <span class="attr">&mdash; W.B. Yeats</span>
+    <picture>
+      <source srcset="images/teacher.webp" type="image/webp">
+      <img src="images/teacher.png" alt="Жоробекова Гулзаданын портрети" width="1360" height="1152" fetchpriority="high">
+    </picture>
+    <figure class="quote">
+      <span class="mark" aria-hidden="true">&ldquo;</span>
+      <blockquote><p data-bind="heroQuote">Баланын бүгүнкү кичинекей кадамы — анын эртеңки чоң ийгилигинин башаты.</p></blockquote>
+      <figcaption class="attr">&mdash; Педагогикалык ишенимим</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="features" aria-label="Негизги өзгөчөлүктөр">
+  <div class="feature">
+    <div class="icon"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div>
+    <div class="text"><h4>Тажрыйбалуу</h4><p>23 жылдык педагогикалык стаж</p></div>
+  </div>
+  <div class="feature">
+    <div class="icon"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div>
+    <div class="text"><h4>Окуучуга багытталган</h4><p>Ар бир баланын жөндөмүн ачуу жана ишенимин бекемдөө</p></div>
+  </div>
+  <div class="feature">
+    <div class="icon icon--gold"><svg class="i i-gold-fill" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+    <div class="text"><h4>Чыгармачыл сабактар</h4><p>STEAM, оюн жана долбоордук окутуу</p></div>
+  </div>
+  <div class="feature">
+    <div class="icon"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></div>
+    <div class="text"><h4>Санарип мугалим</h4><p>«Санарип мугалим» сынагынын баш байгеси</p></div>
+  </div>
+</section>
+
+<!-- ===== B. ABOUT ===== -->
+<section class="about" id="about" aria-labelledby="aboutTitle">
+  <div class="about-left reveal">
+    <span class="eyebrow">Мен жөнүндө</span>
+    <span class="divider"></span>
+    <h2 id="aboutTitle">Жүрөк менен <span>окутуп</span>,<br>өмүргө <span>шыктандыруу</span></h2>
+    <p data-bind="aboutIntro">Ар бир окуучунун өзгөчө мүмкүнчүлүгү бар деп ишенем. Максатым — ар бир бала ачылып, өсө турган жагымдуу жана шыктандыруучу чөйрө түзүү.</p>
+    <span class="signature">Gulzada Zhorobekova</span>
+  </div>
+
+  <div class="stat-card reveal">
+    <div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></div>
+    <h3 data-bind="teachingExperience.years">23</h3>
+    <p>Жылдык<br>тажрыйба</p>
+  </div>
+
+  <div class="stat-card reveal">
+    <div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></div>
+    <h3 data-count="certificates">23</h3>
+    <p>Сыйлык жана<br>жетишкендик</p>
+  </div>
+
+  <div class="stat-card reveal">
+    <div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div>
+    <h3 data-count="methods.allMethods">17</h3>
+    <p>Заманбап<br>окутуу усулу</p>
+  </div>
+
+  <div class="stat-card accent reveal">
+    <div class="stat-icon light"><svg class="i i-white" aria-hidden="true"><use href="#i-bulb"/></svg></div>
+    <h4>Менин педагогикалык философиям</h4>
+    <p>Кызыгууну ойготуу, ишенимди бекемдөө жана өмүр бою үйрөнүүгө болгон сүйүүнү тарбиялоо.</p>
+  </div>
+</section>
+
+<section class="profile container" aria-label="Кесиптик профиль">
+  <div class="profile-card reveal">
+    <h3 class="card-title">Кесиптик профиль</h3>
+    <dl class="facts" id="profileFacts"></dl>
+  </div>
+  <div class="profile-side">
+    <article class="story reveal">
+      <span class="eyebrow">Эмне үчүн мугалим?</span>
+      <p class="story-text" data-bind="whyTeacher"></p>
+      <p class="story-more" data-bind="biography.0"></p>
+      <p class="story-more" data-bind="biography.1"></p>
+    </article>
+    <div class="interests reveal">
+      <h3 class="card-title">Кесиптик кызыкчылыктар</h3>
+      <ul class="chips" id="interestChips"></ul>
     </div>
   </div>
 </section>
 
-<section class="features">
-  <div class="feature">
-    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d8d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
-    <div class="text"><h4>Experienced</h4><p>20+ years of teaching experience</p></div>
-  </div>
-  <div class="feature">
-    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d8d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></svg></div>
-    <div class="text"><h4>Student Focused</h4><p>Building confidence and curiosity in every student</p></div>
-  </div>
-  <div class="feature">
-    <div class="icon icon--gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="#d99a1b" stroke="none"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7L18.2 21 12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6L12 2Z"/></svg></div>
-    <div class="text"><h4>Creative Lessons</h4><p>Engaging, practical and inspiring classroom</p></div>
-  </div>
-  <div class="feature">
-    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#6d8d3b" stroke="none"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5 18 5 19.6 8.6 22 11.9 19.5 16.4 12 21 12 21Z"/></svg></div>
-    <div class="text"><h4>Caring &amp; Supportive</h4><p>A safe space to learn, ask and grow</p></div>
+<!-- ===== C. PHILOSOPHY ===== -->
+<section class="band band--green" id="philosophy" aria-labelledby="philTitle">
+  <div class="container">
+    <div class="section-head section-head--light reveal">
+      <span class="eyebrow">Педагогикалык философия</span>
+      <span class="divider"></span>
+      <h2 id="philTitle" class="visually-hidden">Педагогикалык философия</h2>
+    </div>
+    <figure class="big-quote reveal">
+      <blockquote><p data-bind="philosophy.quote"></p></blockquote>
+    </figure>
+    <p class="phil-lead reveal" data-bind="philosophy.lead"></p>
+    <div class="principles" id="principles"></div>
+    <p class="phil-origin reveal">«<span data-bind="philosophy.origin"></span>»</p>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="about-left">
-    <span class="eyebrow">About Me</span>
+<!-- ===== D. JOURNEY ===== -->
+<section class="section container" id="journey" aria-labelledby="journeyTitle">
+  <div class="section-head reveal">
+    <span class="eyebrow">Кесиптик жол</span>
     <span class="divider"></span>
-    <h2>Teaching with <span>Heart</span>,<br>Inspiring for <span>Life</span></h2>
-    <p>I believe every student has unique potential. My goal is to create a positive and motivating environment where they can thrive.</p>
-    <span class="signature">Gulzada Zhorobekova</span>
+    <h2 id="journeyTitle">Изденүүнүн, тажрыйбанын жана <span>өнүгүүнүн</span> жолу</h2>
+    <p class="section-lead">Билим алуудан баштап республикалык сынактарга чейин — эмгек жолумдун негизги белестери.</p>
   </div>
-
-  <div class="stat-card">
-    <div class="stat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d8d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="18" cy="8" r="2.4"/><path d="M15.6 13.2c2.6.3 4.9 2.3 4.9 4.8"/></svg></div>
-    <h3>20+</h3>
-    <p>Years of<br>Experience</p>
+  <div class="timeline-legend reveal" aria-hidden="true">
+    <span><i class="dot dot--education"></i>Билим</span>
+    <span><i class="dot dot--career"></i>Эмгек жолу</span>
+    <span><i class="dot dot--training"></i>Курстар</span>
+    <span><i class="dot dot--award"></i>Сыйлыктар</span>
+    <span><i class="dot dot--recognition"></i>Коомдук таануу</span>
   </div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
 
-  <div class="stat-card">
-    <div class="stat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d8d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M4.5 20c0-3.6 3.4-6.4 7.5-6.4s7.5 2.8 7.5 6.4"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/></svg></div>
-    <h3>500+</h3>
-    <p>Happy<br>Students</p>
-  </div>
+<!-- ===== E. METHODS ===== -->
+<section class="band band--white" id="methods" aria-labelledby="methodsTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Окутуу методикасы</span>
+      <span class="divider"></span>
+      <h2 id="methodsTitle">Ар бир сабак — <span>ачылыш</span></h2>
+      <p class="section-lead">Усулдар сабактын максатына, темасына жана окуучулардын жаш өзгөчөлүгүнө жараша тандалат.</p>
+    </div>
+    <div class="method-grid" id="methodGrid"></div>
 
-  <div class="stat-card">
-    <div class="stat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d8d3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
-    <h3>15+</h3>
-    <p>Courses &amp;<br>Subjects</p>
-  </div>
+    <div class="signature-block reveal">
+      <div class="signature-head">
+        <span class="eyebrow">Автордук ыкма</span>
+        <h3 data-bind="methods.signature.title"></h3>
+        <p data-bind="methods.signature.subtitle"></p>
+      </div>
+      <ol class="algo" id="algo"></ol>
+    </div>
 
-  <div class="stat-card accent">
-    <div class="stat-icon light"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-    <h4>My Teaching Philosophy</h4>
-    <p>Encourage curiosity, build confidence and inspire a love for lifelong learning.</p>
+    <div class="author-tech" id="authorTech"></div>
+
+    <div class="all-methods reveal">
+      <h3 class="card-title">Сабактарымда колдонгон <span data-count="methods.allMethods">17</span> заманбап усул</h3>
+      <ul class="chips chips--outline" id="allMethods"></ul>
+    </div>
   </div>
 </section>
 
+<!-- ===== F. LESSONS ===== -->
+<section class="section container" id="lessons" aria-labelledby="lessonsTitle">
+  <div class="section-head reveal">
+    <span class="eyebrow">Сабактар жана окуу материалдары</span>
+    <span class="divider"></span>
+    <h2 id="lessonsTitle">Автордук <span>материалдар</span> жана сабактар</h2>
+    <p class="section-lead">Таркатма материалдар, иш баракчалары жана методикалык топтомдор. Картаны басып, толук маалыматты көрүңүз.</p>
+  </div>
+  <div class="filters reveal" id="lessonFilters" role="group" aria-label="Предмет боюнча чыпкалоо"></div>
+  <div class="lesson-grid" id="lessonGrid" aria-live="polite"></div>
+</section>
+
+<!-- ===== G. STUDENTS ===== -->
+<section class="band band--cream-deep" id="students" aria-labelledby="studentsTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Окуучулардын ийгиликтери</span>
+      <span class="divider"></span>
+      <h2 id="studentsTitle">Окуучуларымдын ийгилиги — <span>эмгегимдин</span> көрсөткүчү</h2>
+    </div>
+    <div class="students-layout">
+      <article class="graduates reveal">
+        <span class="eyebrow">Бүтүрүүчүлөр</span>
+        <h3>Өз жолун тапкан окуучуларым</h3>
+        <ul id="graduates"></ul>
+        <p class="graduates-note" data-bind="students.note"></p>
+      </article>
+      <div class="student-grid" id="studentGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== H. DIGITAL ===== -->
+<section class="section container" id="digital" aria-labelledby="digitalTitle">
+  <div class="section-head reveal">
+    <span class="eyebrow">Санарип мугалим</span>
+    <span class="divider"></span>
+    <h2 id="digitalTitle">Технология — <span>билимге</span> кызмат кылган курал</h2>
+    <p class="section-lead" data-bind="digital.lead"></p>
+  </div>
+  <div class="digital-stats reveal" id="digitalStats"></div>
+  <div class="practice-grid" id="digitalPractices"></div>
+
+  <div class="digital-split">
+    <article class="ai-card reveal" id="aiCard">
+      <div class="stat-icon light"><svg class="i i-white" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+      <h3 data-bind="digital.ai.title"></h3>
+      <p data-bind="digital.ai.text"></p>
+    </article>
+    <div class="subject-map reveal">
+      <h3 class="card-title">Предметтер боюнча платформалар</h3>
+      <table>
+        <thead><tr><th scope="col">Предмет</th><th scope="col">Платформалар</th></tr></thead>
+        <tbody id="subjectMap"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tool-groups" id="toolGroups"></div>
+</section>
+
+<!-- ===== I. AWARDS ===== -->
+<section class="band band--white" id="awards" aria-labelledby="awardsTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Сыйлыктар жана сертификаттар</span>
+      <span class="divider"></span>
+      <h2 id="awardsTitle">Эмгекке берилген <span>баа</span></h2>
+      <p class="section-lead">2010-жылдан бүгүнкү күнгө чейинки <b data-count="certificates">23</b> сыйлык. Сертификатты чоңойтуп көрүү үчүн басыңыз.</p>
+    </div>
+    <div class="filters reveal" id="certFilters" role="group" aria-label="Категория боюнча чыпкалоо"></div>
+    <div class="cert-grid" id="certGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===== J. GOALS ===== -->
+<section class="section container" id="goals" aria-labelledby="goalsTitle">
+  <div class="section-head reveal">
+    <span class="eyebrow">Келечектеги максаттар</span>
+    <span class="divider"></span>
+    <h2 id="goalsTitle">Жетишкендик — акыркы чек эмес, <span>жаңы</span> изденүүгө таяныч</h2>
+  </div>
+  <figure class="goal-quote reveal">
+    <blockquote><p data-bind="professionalGoals.quote"></p></blockquote>
+  </figure>
+  <ol class="goal-list" id="goalList"></ol>
+  <div class="horizons" id="horizons"></div>
+</section>
+
+<!-- ===== K. CONTACT ===== -->
+<section class="band band--green contact" id="contact" aria-labelledby="contactTitle">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Байланыш</span>
+      <span class="divider"></span>
+      <h2 id="contactTitle">Кызматташууга <span>ачыкмын</span></h2>
+      <p class="contact-lead">Тажрыйба алмашуу, ачык сабак же усулдук кеңеш боюнча кайрылыңыз.</p>
+      <ul class="contact-list" id="contactList"></ul>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <h3>Кат жазуу</h3>
+      <p class="form-note">Форма сиздин почта программаңызды даяр кат менен ачат.</p>
+      <label for="cfName">Атыңыз</label>
+      <input id="cfName" name="name" type="text" autocomplete="name" required>
+      <label for="cfSubject">Тема</label>
+      <input id="cfSubject" name="subject" type="text" required>
+      <label for="cfMessage">Билдирүү</label>
+      <textarea id="cfMessage" name="message" rows="4" required></textarea>
+      <p class="form-status" id="cfStatus" role="status"></p>
+      <button class="btn btn--light" type="submit">
+        <svg class="i" aria-hidden="true"><use href="#i-send"/></svg>
+        Жөнөтүү
+      </button>
+    </form>
+
+    <div class="qr-card reveal">
+      <div class="qr-box" id="qrBox" aria-label="Портфолиого шилтеме берген QR-код" role="img"></div>
+      <p><b>Менин электрондук портфолиом</b><br>QR-кодду сканерлеп, эмгектерим менен таанышыңыз.</p>
+      <button class="btn btn--ghost" type="button" id="shareBtn">
+        <svg class="i" aria-hidden="true"><use href="#i-share"/></svg>
+        Шилтемени көчүрүү
+      </button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="name">Gulzada Zhorobekova</span>
+    <p>«<span data-bind="motto"></span>»</p>
+    <small>&copy; <span id="year">2027</span> Жоробекова Гулзада &middot; <span data-bind="schoolName"></span></small>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Жогору кайтуу" hidden>
+  <svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<!-- Lightbox / detail dialog -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" data-lb="close" aria-label="Жабуу"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-body">
+      <span class="eyebrow" id="lbEyebrow"></span>
+      <h3 id="lbTitle"></h3>
+      <p class="lb-meta" id="lbMeta"></p>
+      <p id="lbText"></p>
+      <div class="lb-actions" id="lbActions"></div>
+    </div>
+    <div class="lb-nav">
+      <button type="button" data-lb="prev" aria-label="Мурунку"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <span id="lbCount"></span>
+      <button type="button" data-lb="next" aria-label="Кийинки"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

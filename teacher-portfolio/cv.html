@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Резюме — Gulzada Zhorobekova</title>
+<meta name="description" content="Жоробекова Гулзада Эсенбаевна — башталгыч класстардын мугалиминин резюмеси (CV).">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#6d8d3b;--green-deep:#4a6127;--cream:#f8f7f2;--ink:#22201c;--body:#575249;--muted:#6f6a60;--line:#e9e5d9;--gold:#d99a1b}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;padding:32px 16px}
+  .toolbar{max-width:860px;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .toolbar a,.toolbar button{display:inline-flex;align-items:center;gap:8px;font:600 14px 'Inter',sans-serif;padding:12px 22px;border-radius:999px;border:1px solid #ddd8ca;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+  .toolbar button{background:var(--green);border-color:var(--green);color:#fff}
+  .sheet{max-width:860px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.06);padding:52px 56px}
+  header{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;padding-bottom:28px;border-bottom:2px solid var(--green)}
+  header img{width:120px;height:140px;object-fit:cover;object-position:50% 10%;border-radius:12px;background:#eef3e4}
+  h1{font:700 36px/1.1 'Playfair Display',serif}
+  .role{color:var(--green-deep);font-weight:600;margin-top:6px}
+  .school{color:var(--muted);font-size:14px;margin-top:2px}
+  .credo{margin-top:12px;font:italic 15px/1.5 'Playfair Display',serif;color:var(--body)}
+  .cols{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;margin-top:30px}
+  h2{font:700 13px 'Inter',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);margin:26px 0 12px}
+  .cols>div>h2:first-child{margin-top:0}
+  p,li{font-size:13.5px;color:var(--body)}
+  ul{list-style:none}
+  .contact li{margin-bottom:6px}
+  .contact b{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags li{background:#eef3e4;color:var(--green-deep);padding:4px 10px;border-radius:999px;font-size:12px}
+  .entry{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+  .entry:first-of-type{border-top:0}
+  .entry .y{font:700 14px 'Playfair Display',serif;color:var(--green-deep)}
+  .entry b{display:block;font-size:13.5px;color:var(--ink)}
+  .entry span{font-size:12.5px;color:var(--muted)}
+  mark.todo{background:#fdf1d8;color:#8a5a00;border-bottom:1px dashed var(--gold);padding:0 3px}
+  @media(max-width:700px){.sheet{padding:30px 22px}header{grid-template-columns:1fr;text-align:center}header img{margin:0 auto}.cols{grid-template-columns:1fr;gap:0}}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;padding:0}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;padding:0;max-width:none;border-radius:0}
+    mark.todo{background:none}
+    .entry{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a href="index.html">&larr; Портфолиого кайтуу</a>
+  <button type="button" onclick="window.print()">Басып чыгаруу / PDF сактоо</button>
+</div>
+
+<main class="sheet">
+  <header>
+    <img src="images/teacher.webp" alt="Жоробекова Гулзаданын портрети">
+    <div>
+      <h1 id="cvName"></h1>
+      <p class="role" id="cvRole"></p>
+      <p class="school" id="cvSchool"></p>
+      <p class="credo" id="cvCredo"></p>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Байланыш</h2>
+      <ul class="contact" id="cvContact"></ul>
+      <h2>Билими</h2>
+      <div id="cvEdu"></div>
+      <h2>Педагогикалык стажы</h2>
+      <p id="cvExp"></p>
+      <h2>Кесиптик кызыкчылыктар</h2>
+      <ul class="tags" id="cvInterests"></ul>
+      <h2>Негизги усулдар</h2>
+      <ul class="tags" id="cvMethods"></ul>
+    </div>
+    <div>
+      <h2>Кыскача маалымат</h2>
+      <div id="cvBio"></div>
+      <h2>Кесиптик жол</h2>
+      <div id="cvJourney"></div>
+      <h2>Сыйлыктар</h2>
+      <div id="cvAwards"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script>
+(function(){
+  var D = window.PORTFOLIO;
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function fmt(s){return esc(s).replace(/\[([^\]]+)\]/g,'<mark class="todo">[$1]</mark>');}
+  function set(id,h){document.getElementById(id).innerHTML=h;}
+  set("cvName", fmt(D.fullName));
+  set("cvRole", fmt(D.professionalTitle + " · " + D.specialization));
+  set("cvSchool", fmt(D.schoolName + ", " + D.schoolLocation + ", " + D.schoolRegion));
+  set("cvCredo", "«" + fmt(D.pedagogicalCredo.headline + " " + D.pedagogicalCredo.text) + "»");
+  var C = D.contact;
+  var contact = [["E-mail", C.contactEmail], ["Телефон", C.phone]];
+  (C.socialLinks||[]).forEach(function(s){ contact.push([s.label, s.url || s.handle]); });
+  contact.push(["Портфолио", D.site.portfolioUrl]);
+  set("cvContact", contact.map(function(c){return "<li><b>"+esc(c[0])+"</b>"+fmt(c[1])+"</li>";}).join(""));
+  set("cvEdu", D.education.map(function(e){return '<div class="entry"><span class="y">'+fmt(e.years)+"</span><div><b>"+fmt(e.institution)+"</b><span>"+fmt(e.faculty)+". Квалификациясы: "+fmt(e.qualification)+"</span></div></div>";}).join(""));
+  set("cvExp", fmt(D.teachingExperience.years + " жыл; " + D.teachingExperience.since + "-жылдан бери " + D.schoolName + "."));
+  set("cvInterests", D.professionalInterests.map(function(t){return "<li>"+fmt(t)+"</li>";}).join(""));
+  set("cvMethods", D.methods.allMethods.slice(0,10).map(function(t){return "<li>"+fmt(t)+"</li>";}).join(""));
+  set("cvBio", D.biography.map(function(p){return "<p style='margin-bottom:8px'>"+fmt(p)+"</p>";}).join(""));
+  set("cvJourney", D.journey.filter(function(j){return j.type!=="award";}).map(function(j){return '<div class="entry"><span class="y">'+fmt(j.year)+"</span><div><b>"+fmt(j.title)+"</b><span>"+fmt(j.text)+"</span></div></div>";}).join(""));
+  set("cvAwards", D.certificates.slice().sort(function(a,b){return b.year-a.year;}).map(function(c){return '<div class="entry"><span class="y">'+c.year+"</span><div><b>"+fmt(c.title)+"</b><span>"+fmt(c.issuer)+"</span></div></div>";}).join(""));
+})();
+</script>
+</body>
+</html>
