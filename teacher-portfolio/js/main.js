@@ -367,32 +367,47 @@
     a.addEventListener("click", function () { setGalleryTab(a.getAttribute("data-gallery-tab")); });
   });
 
-  /* ---------- YouTube videos (click-to-play, nothing loads from YouTube until clicked) ---------- */
+  /* ---------- YouTube videos ----------
+     Cards show a thumbnail only; the player loads in a large dialog when clicked. */
   function videoUrl(v) {
     return v.kind === "short" ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
   }
-  $all("[data-section]").forEach(function (row) {
-    var list = (D.videos || []).filter(function (v) { return v.section === row.getAttribute("data-section"); });
-    row.innerHTML = list.map(function (v, i) {
-      return '<article class="video video--' + (v.kind === "short" ? "short" : "wide") + '">' +
-        '<div class="video-frame"><button type="button" class="video-play" data-video="' + i + '" aria-label="Видеону ойнотуу: ' + esc(v.title) + '">' +
-        '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
-        '<span class="play">' + icon("play") + "</span></button></div>" +
-        '<div class="video-body"><h4>' + fmt(v.title) + '</h4><a href="' + esc(videoUrl(v)) + '" target="_blank" rel="noopener">' +
-        (v.kind === "short" ? "Shorts" : "YouTube") + icon("external") + "</a></div></article>";
-    }).join("");
-    row.addEventListener("click", function (e) {
+  function videoCard(v, i) {
+    return '<article class="video video--' + (v.kind === "short" ? "short" : "wide") + '">' +
+      '<button type="button" class="video-play" data-video="' + i + '" aria-haspopup="dialog" aria-label="Видеону ойнотуу: ' + esc(v.title) + '">' +
+      '<span class="video-frame"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+      '<span class="play">' + icon("play") + "</span></span>" +
+      '<span class="video-title">' + fmt(v.title) + "</span></button></article>";
+  }
+  var vm = $("#videoModal"), vmOpener = null;
+  function openVideo(v, opener) {
+    vmOpener = opener;
+    vm.classList.toggle("vm--short", v.kind === "short");
+    $("#vmFrame").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
+      '?autoplay=1&rel=0&playsinline=1" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    $("#vmTitle").innerHTML = fmt(v.title);
+    $("#vmLink").href = videoUrl(v);
+    if (typeof vm.showModal === "function") vm.showModal(); else vm.setAttribute("open", "");
+    document.documentElement.classList.add("no-scroll");
+    $(".lb-close", vm).focus();
+  }
+  vm.addEventListener("close", function () {
+    $("#vmFrame").innerHTML = ""; // stops playback
+    document.documentElement.classList.remove("no-scroll");
+    if (vmOpener && vmOpener.focus) vmOpener.focus();
+  });
+  vm.addEventListener("click", function (e) {
+    if (e.target === vm || e.target.closest("[data-vm=close]")) vm.close();
+  });
+  $all(".video-set[data-section]").forEach(function (box) {
+    var list = (D.videos || []).filter(function (v) { return v.section === box.getAttribute("data-section"); });
+    var wide = [], shorts = [];
+    list.forEach(function (v, i) { (v.kind === "short" ? shorts : wide).push(videoCard(v, i)); });
+    box.innerHTML = (wide.length ? '<div class="video-wide-grid">' + wide.join("") + "</div>" : "") +
+      (shorts.length ? '<div class="video-row">' + shorts.join("") + "</div>" : "");
+    box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-video]");
-      if (!b) return;
-      var v = list[+b.getAttribute("data-video")];
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0&playsinline=1";
-      f.title = v.title;
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      f.allowFullscreen = true;
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      b.parentNode.replaceChild(f, b);
-      f.focus();
+      if (b) openVideo(list[+b.getAttribute("data-video")], b);
     });
   });
 

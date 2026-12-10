@@ -90,10 +90,6 @@
       <a href="#awards">Сыйлыктар</a>
       <a href="#gallery">Галерея</a>
     </nav>
-    <a class="btn nav-cta" href="#contact">
-      <svg class="i" aria-hidden="true"><use href="#i-send"/></svg>
-      Байланышуу
-    </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Менюну ачуу">
       <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
@@ -122,10 +118,6 @@
   <div class="blob b2"></div>
 
   <div class="left">
-    <span class="badge">
-      <svg class="i i-gold" aria-hidden="true"><use href="#i-award"/></svg>
-      <span data-bind="competitionLabel">Жылдын мыкты мугалими — 2027</span>
-    </span>
     <h1 id="heroName">Жоробекова<span>Гулзада</span></h1>
     <ul class="hero-meta">
       <li><b data-bind="professionalTitle">Башталгыч класстардын мугалими</b></li>
@@ -315,7 +307,7 @@
       <h3 class="sub-title">Сабактан видеолор</h3>
       <a class="sub-link" href="https://www.youtube.com/@gulzada12" target="_blank" rel="noopener">YouTube каналы <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
-    <div class="video-row" id="lessonVideos" data-section="lessons"></div>
+    <div class="video-set" id="lessonVideos" data-section="lessons"></div>
   </div>
 </section>
 
@@ -374,7 +366,7 @@
 
   <div class="sub-block reveal">
     <div class="sub-head"><h3 class="sub-title">Санариптик сынактардан видеолор</h3></div>
-    <div class="video-grid" id="digitalVideos" data-section="digital"></div>
+    <div class="video-set" id="digitalVideos" data-section="digital"></div>
   </div>
 
   <div class="tool-groups" id="toolGroups"></div>
@@ -419,7 +411,7 @@
       <h3 class="sub-title">Иш-чаралардан видеолор</h3>
       <a class="sub-link" href="https://www.youtube.com/@gulzada12" target="_blank" rel="noopener">YouTube каналы <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
-    <div class="video-row" id="galleryVideos" data-section="gallery"></div>
+    <div class="video-set" id="galleryVideos" data-section="gallery"></div>
   </div>
 </section>
 
@@ -505,6 +497,18 @@
       <button type="button" data-lb="prev" aria-label="Мурунку"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
       <span id="lbCount"></span>
       <button type="button" data-lb="next" aria-label="Кийинки"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Video player dialog -->
+<dialog class="video-modal" id="videoModal" aria-labelledby="vmTitle">
+  <div class="vm-inner">
+    <button class="lb-close" type="button" data-vm="close" aria-label="Жабуу"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="vm-frame" id="vmFrame"></div>
+    <div class="vm-body">
+      <h3 id="vmTitle"></h3>
+      <a id="vmLink" href="#" target="_blank" rel="noopener">YouTube'да ачуу <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </div>
 </dialog>
