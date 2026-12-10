@@ -75,8 +75,6 @@
       <div id="cvEdu"></div>
       <h2>Педагогикалык стажы</h2>
       <p id="cvExp"></p>
-      <h2>Кесиптик кызыкчылыктар</h2>
-      <ul class="tags" id="cvInterests"></ul>
       <h2>Негизги усулдар</h2>
       <ul class="tags" id="cvMethods"></ul>
     </div>
@@ -87,6 +85,8 @@
       <div id="cvJourney"></div>
       <h2>Сыйлыктар</h2>
       <div id="cvAwards"></div>
+      <h2>Квалификацияны жогорулатуу</h2>
+      <div id="cvCourses"></div>
     </div>
   </div>
 </main>
@@ -109,11 +109,12 @@
   set("cvContact", contact.map(function(c){return "<li><b>"+esc(c[0])+"</b>"+fmt(c[1])+"</li>";}).join(""));
   set("cvEdu", D.education.map(function(e){return '<div class="entry"><span class="y">'+fmt(e.years)+"</span><div><b>"+fmt(e.institution)+"</b><span>"+fmt(e.faculty)+". Квалификациясы: "+fmt(e.qualification)+"</span></div></div>";}).join(""));
   set("cvExp", fmt(D.teachingExperience.years + " жыл; " + D.teachingExperience.since + "-жылдан бери " + D.schoolName + "."));
-  set("cvInterests", D.professionalInterests.map(function(t){return "<li>"+fmt(t)+"</li>";}).join(""));
   set("cvMethods", D.methods.allMethods.slice(0,10).map(function(t){return "<li>"+fmt(t)+"</li>";}).join(""));
   set("cvBio", D.biography.map(function(p){return "<p style='margin-bottom:8px'>"+fmt(p)+"</p>";}).join(""));
   set("cvJourney", D.journey.filter(function(j){return j.type!=="award";}).map(function(j){return '<div class="entry"><span class="y">'+fmt(j.year)+"</span><div><b>"+fmt(j.title)+"</b><span>"+fmt(j.text)+"</span></div></div>";}).join(""));
-  set("cvAwards", D.certificates.slice().sort(function(a,b){return b.year-a.year;}).map(function(c){return '<div class="entry"><span class="y">'+c.year+"</span><div><b>"+fmt(c.title)+"</b><span>"+fmt(c.issuer)+"</span></div></div>";}).join(""));
+  function certRows(list){return list.slice().sort(function(a,b){return b.year-a.year;}).map(function(c){return '<div class="entry"><span class="y">'+c.year+"</span><div><b>"+fmt(c.title)+"</b><span>"+fmt(c.issuer)+"</span></div></div>";}).join("");}
+  set("cvAwards", certRows(D.certificates.filter(function(c){return c.category!=="Квалификация";})));
+  set("cvCourses", certRows(D.certificates.filter(function(c){return c.category==="Квалификация";})));
 })();
 </script>
 </body>

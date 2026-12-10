@@ -43,6 +43,9 @@
       (hint ? '<code class="ph-file">' + esc(hint) + "</code>" : "") + "</div>";
   }
 
+  // Small thumbnail that sits next to every converted image: name.webp -> name-sm.webp
+  function sm(src) { return String(src).replace(/\.webp$/, "-sm.webp"); }
+
   function html(id, markup) { var el = document.getElementById(id); if (el) el.innerHTML = markup; return el; }
 
   /* ---------- simple bindings ---------- */
@@ -64,7 +67,7 @@
     cvBtn.setAttribute("download", "");
   }
 
-  /* ---------- About: profile facts & interests ---------- */
+  /* ---------- About: profile facts ---------- */
   var edu = (D.education || [])[0] || {};
   var facts = [
     ["Аты-жөнү", D.fullName],
@@ -79,7 +82,6 @@
   html("profileFacts", facts.map(function (f) {
     return "<div><dt>" + esc(f[0]) + "</dt><dd>" + fmt(f[1] || "[толтуруңуз]") + "</dd></div>";
   }).join(""));
-  html("interestChips", (D.professionalInterests || []).map(function (t) { return "<li>" + fmt(t) + "</li>"; }).join(""));
 
   /* ---------- Philosophy ---------- */
   html("principles", D.philosophy.principles.map(function (p, i) {
@@ -122,7 +124,11 @@
   function renderLightbox() {
     var it = lbState.items[lbState.index];
     if (!it) return;
-    $("#lbMedia").innerHTML = media(it.image, it.hint, it.title, "r-free");
+    lb.classList.toggle("lb--photo", !!it.photo);
+    $("#lbMedia").innerHTML = it.photo && it.image
+      ? '<img src="' + esc(it.image) + '" alt="' + esc(it.alt || it.title) + '"' +
+        (it.w ? ' width="' + it.w + '" height="' + it.h + '"' : "") + ' decoding="async">'
+      : media(it.image, it.hint, it.title, "r-free");
     $("#lbEyebrow").innerHTML = fmt(it.eyebrow || "");
     $("#lbTitle").innerHTML = fmt(it.title);
     $("#lbMeta").innerHTML = fmt(it.meta || "");
@@ -132,7 +138,7 @@
         return '<span class="btn btn--disabled" aria-disabled="true">' + icon("external") + esc(a.label) +
           ' <small>— шилтеме кошула элек</small></span>';
       }
-      return '<a class="btn" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + icon(a.icon || "external") + esc(a.label) + "</a>";
+      return '<a class="btn' + (a.secondary ? " secondary" : "") + '" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + icon(a.icon || "external") + esc(a.label) + "</a>";
     }).join("");
     var many = lbState.items.length > 1;
     $(".lb-nav", lb).hidden = !many;
@@ -259,30 +265,25 @@
   }).join(""));
 
   /* ---------- Certificates ---------- */
-  // Suggested file name follows the order in data.js: cert-01.webp, cert-02.webp …
-  var certs = D.certificates.map(function (c, i) {
-    var o = Object.assign({}, c);
-    o.hint = "images/certificates/cert-" + String(i + 1).padStart(2, "0") + ".webp";
-    return o;
-  }).sort(function (a, b) { return b.year - a.year; });
+  var certs = D.certificates.slice().sort(function (a, b) { return b.year - a.year; });
   function certItem(c) {
+    var actions = [];
+    if (c.image) actions.push({ href: c.image, label: "Толук өлчөмдө ачуу", icon: "external", secondary: true });
+    if (c.file) actions.push({ href: c.file, label: "Түп нускасын ачуу", icon: "download" });
     return {
       eyebrow: c.category + " · " + c.year, title: c.title, meta: c.issuer,
-      image: c.image, hint: c.hint,
-      actions: [{ href: c.file, label: "Түп нускасын ачуу", icon: "download" }]
+      image: c.image, w: c.w, h: c.h, photo: !!c.image, alt: "Документ: " + c.title,
+      hint: "images/certificates/…webp", actions: actions
     };
   }
   function renderCerts(filter) {
     var list = certs.filter(function (c) { return !filter || c.category === filter; });
-    var lastYear = null;
     html("certGrid", list.map(function (c, i) {
-      var yearHead = c.year !== lastYear ? '<h3 class="cert-year">' + c.year + "</h3>" : "";
-      lastYear = c.year;
-      return yearHead + '<article class="cert">' +
+      return '<article class="cert' + (c.image ? "" : " cert--noimg") + '">' +
         '<div class="cert-thumb">' + (c.image
-          ? '<img src="' + esc(c.image) + '" alt="" loading="lazy" decoding="async">'
-          : '<div class="cert-ph" aria-hidden="true">' + icon("award") + "<span>Сертификаттын сүрөтү</span></div>") + "</div>" +
-        '<div class="cert-body"><span class="tl-type">' + fmt(c.category) + "</span>" +
+          ? '<img src="' + esc(sm(c.image)) + '" alt="" loading="lazy" decoding="async"' + (c.w ? ' width="' + c.w + '" height="' + c.h + '"' : "") + ">"
+          : '<div class="cert-ph" aria-hidden="true">' + icon("award") + "<span>Сүрөтү жок</span></div>") + "</div>" +
+        '<div class="cert-body"><span class="cert-year">' + c.year + '</span><span class="cert-cat">' + fmt(c.category) + "</span>" +
         '<h4><button type="button" class="stretched" data-cert="' + i + '" aria-haspopup="dialog">' + fmt(c.title) + "</button></h4>" +
         '<p class="cert-issuer">' + fmt(c.issuer) + "</p></div></article>";
     }).join(""));
@@ -293,6 +294,107 @@
   }
   buildFilters("certFilters", unique(certs.map(function (c) { return c.category; })), renderCerts);
   renderCerts("");
+
+  /* ---------- Photos: gallery, strips ---------- */
+  var GAL = D.gallery || { groups: [], items: [] };
+  var groupLabel = {};
+  GAL.groups.forEach(function (g) { groupLabel[g.key] = g.label; });
+  function photoItem(p) {
+    return { photo: true, eyebrow: groupLabel[p.group] || "", title: p.caption, image: p.image, w: p.w, h: p.h };
+  }
+  function byGroup(key) { return GAL.items.filter(function (p) { return !key || p.group === key; }); }
+
+  // Short previews inside lessons / students / awards.
+  $all(".photo-strip[data-group]").forEach(function (strip) {
+    var list = byGroup(strip.getAttribute("data-group"));
+    strip.innerHTML = list.slice(0, 6).map(function (p, i) {
+      return '<button type="button" class="strip-item" data-photo="' + i + '" aria-haspopup="dialog" aria-label="' +
+        esc(p.caption) + ' — чоңойтуу"><img src="' + esc(sm(p.image)) + '" alt="" loading="lazy" decoding="async" width="' +
+        p.w + '" height="' + p.h + '"></button>';
+    }).join("");
+    strip.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-photo]");
+      if (b) openLightbox(list.map(photoItem), +b.getAttribute("data-photo"), b);
+    });
+  });
+
+  // Gallery with sub-section tabs and paging.
+  var PAGE = 12, galState = { key: "", shown: PAGE };
+  var galTabs = $("#galleryTabs"), galGrid = $("#galleryGrid"), galMore = $("#galleryMore");
+  if (galTabs) {
+    galTabs.innerHTML = [{ key: "", label: "Баары" }].concat(GAL.groups).map(function (g) {
+      var n = byGroup(g.key).length;
+      return '<button type="button" class="filter' + (g.key === "" ? " is-active" : "") + '" aria-pressed="' + (g.key === "") +
+        '" data-value="' + esc(g.key) + '">' + esc(g.label) + ' <span class="count">' + n + "</span></button>";
+    }).join("");
+    galTabs.addEventListener("click", function (e) {
+      var b = e.target.closest(".filter");
+      if (b) setGalleryTab(b.getAttribute("data-value"));
+    });
+  }
+  function setGalleryTab(key) {
+    $all(".filter", galTabs).forEach(function (x) {
+      var on = x.getAttribute("data-value") === key;
+      x.classList.toggle("is-active", on); x.setAttribute("aria-pressed", String(on));
+    });
+    galState = { key: key, shown: PAGE };
+    renderGallery();
+  }
+  function renderGallery() {
+    if (!galGrid) return;
+    var list = byGroup(galState.key);
+    galGrid.innerHTML = list.slice(0, galState.shown).map(function (p, i) {
+      return '<figure class="g-item"><button type="button" class="g-btn" data-g="' + i + '" aria-haspopup="dialog">' +
+        '<img src="' + esc(sm(p.image)) + '" alt="' + esc(p.caption) + '" loading="lazy" decoding="async" width="' + p.w +
+        '" height="' + p.h + '"></button><figcaption>' + fmt(p.caption) + "</figcaption></figure>";
+    }).join("");
+    galMore.hidden = list.length <= galState.shown;
+    galMore.textContent = "Дагы көрсөтүү (" + (list.length - galState.shown) + ")";
+    galGrid.onclick = function (e) {
+      var b = e.target.closest("[data-g]");
+      if (b) openLightbox(list.map(photoItem), +b.getAttribute("data-g"), b);
+    };
+  }
+  if (galMore) galMore.addEventListener("click", function () {
+    var first = galState.shown;
+    galState.shown += PAGE;
+    renderGallery();
+    var next = galGrid.querySelectorAll(".g-btn")[first];
+    if (next) next.focus({ preventScroll: true });
+  });
+  renderGallery();
+  $all("[data-gallery-tab]").forEach(function (a) {
+    a.addEventListener("click", function () { setGalleryTab(a.getAttribute("data-gallery-tab")); });
+  });
+
+  /* ---------- YouTube videos (click-to-play, nothing loads from YouTube until clicked) ---------- */
+  function videoUrl(v) {
+    return v.kind === "short" ? "https://www.youtube.com/shorts/" + v.id : "https://www.youtube.com/watch?v=" + v.id;
+  }
+  $all("[data-section]").forEach(function (row) {
+    var list = (D.videos || []).filter(function (v) { return v.section === row.getAttribute("data-section"); });
+    row.innerHTML = list.map(function (v, i) {
+      return '<article class="video video--' + (v.kind === "short" ? "short" : "wide") + '">' +
+        '<div class="video-frame"><button type="button" class="video-play" data-video="' + i + '" aria-label="Видеону ойнотуу: ' + esc(v.title) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+        '<span class="play">' + icon("play") + "</span></button></div>" +
+        '<div class="video-body"><h4>' + fmt(v.title) + '</h4><a href="' + esc(videoUrl(v)) + '" target="_blank" rel="noopener">' +
+        (v.kind === "short" ? "Shorts" : "YouTube") + icon("external") + "</a></div></article>";
+    }).join("");
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-video]");
+      if (!b) return;
+      var v = list[+b.getAttribute("data-video")];
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0&playsinline=1";
+      f.title = v.title;
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      b.parentNode.replaceChild(f, b);
+      f.focus();
+    });
+  });
 
   /* ---------- Goals ---------- */
   html("goalList", D.professionalGoals.goals.map(function (g, i) {

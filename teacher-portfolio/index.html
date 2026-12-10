@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Gulzada Zhorobekova — Teacher Portfolio</title>
-<meta name="description" content="Жоробекова Гулзада — башталгыч класстардын мугалими, С. Атамбеков атындагы орто мектеби (Кадыралы айылы, Ак-Талаа району). 23 жылдык педагогикалык тажрыйба, методика, сабактар, сыйлыктар. «Жылдын мыкты мугалими — 2027».">
+<meta name="description" content="Жоробекова Гулзада — башталгыч класстардын мугалими, С. Атамбеков атындагы жалпы билим берүү мектеби (Кадыралы айылы, Ак-Талаа району). 23 жылдык педагогикалык тажрыйба, методика, сабактар, сыйлыктар, сүрөт галереясы. «Жылдын мыкты мугалими — 2027».">
 <meta name="author" content="Жоробекова Гулзада Эсенбаевна">
 <meta name="theme-color" content="#6d8d3b">
 <meta property="og:type" content="profile">
@@ -59,6 +59,7 @@
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
     <symbol id="i-school" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17M6 5v17"/><path d="m4 6 8-4 8 4"/><circle cx="12" cy="9" r="2"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   </defs>
 </svg>
@@ -87,6 +88,7 @@
       <a href="#methods">Методика</a>
       <a href="#lessons">Сабактар</a>
       <a href="#awards">Сыйлыктар</a>
+      <a href="#gallery">Галерея</a>
     </nav>
     <a class="btn nav-cta" href="#contact">
       <svg class="i" aria-hidden="true"><use href="#i-send"/></svg>
@@ -106,6 +108,7 @@
     <a href="#students">Окуучулардын ийгиликтери</a>
     <a href="#digital">Санарип мугалим</a>
     <a href="#awards">Сыйлыктар жана сертификаттар</a>
+    <a href="#gallery">Сүрөт галереясы</a>
     <a href="#goals">Келечектеги максаттар</a>
     <a href="#contact">Байланыш</a>
   </nav>
@@ -126,7 +129,7 @@
     <h1 id="heroName">Жоробекова<span>Гулзада</span></h1>
     <ul class="hero-meta">
       <li><b data-bind="professionalTitle">Башталгыч класстардын мугалими</b></li>
-      <li><span data-bind="schoolName">С. Атамбеков атындагы орто мектеби</span>, <span data-bind="schoolLocation">Кадыралы айылы, Ак-Талаа району</span></li>
+      <li><span data-bind="schoolName">С. Атамбеков атындагы жалпы билим берүү мектеби</span>, <span data-bind="schoolLocation">Кадыралы айылы, Ак-Талаа району</span></li>
     </ul>
     <blockquote class="credo">
       <p class="credo-head" data-bind="pedagogicalCredo.headline">Ар бир бала — өзүнчө дүйнө.</p>
@@ -144,7 +147,7 @@
     </div>
     <dl class="proof">
       <div><dt><span data-bind="teachingExperience.years">23</span> жыл</dt><dd>педагогикалык тажрыйба</dd></div>
-      <div><dt data-count="certificates">23</dt><dd>сыйлык жана жетишкендик</dd></div>
+      <div><dt data-count="certificates">41</dt><dd>сыйлык жана сертификат</dd></div>
       <div><dt><span data-bind="teachingExperience.since">2004</span></dt><dd>жылдан бери ушул мектепте</dd></div>
     </dl>
   </div>
@@ -199,20 +202,14 @@
 
   <div class="stat-card reveal">
     <div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></div>
-    <h3 data-count="certificates">23</h3>
-    <p>Сыйлык жана<br>жетишкендик</p>
+    <h3 data-count="certificates">41</h3>
+    <p>Сыйлык жана<br>сертификат</p>
   </div>
 
   <div class="stat-card reveal">
     <div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div>
     <h3 data-count="methods.allMethods">17</h3>
     <p>Заманбап<br>окутуу усулу</p>
-  </div>
-
-  <div class="stat-card accent reveal">
-    <div class="stat-icon light"><svg class="i i-white" aria-hidden="true"><use href="#i-bulb"/></svg></div>
-    <h4>Менин педагогикалык философиям</h4>
-    <p>Кызыгууну ойготуу, ишенимди бекемдөө жана өмүр бою үйрөнүүгө болгон сүйүүнү тарбиялоо.</p>
   </div>
 </section>
 
@@ -226,12 +223,7 @@
       <span class="eyebrow">Эмне үчүн мугалим?</span>
       <p class="story-text" data-bind="whyTeacher"></p>
       <p class="story-more" data-bind="biography.0"></p>
-      <p class="story-more" data-bind="biography.1"></p>
     </article>
-    <div class="interests reveal">
-      <h3 class="card-title">Кесиптик кызыкчылыктар</h3>
-      <ul class="chips" id="interestChips"></ul>
-    </div>
   </div>
 </section>
 
@@ -258,7 +250,7 @@
     <span class="eyebrow">Кесиптик жол</span>
     <span class="divider"></span>
     <h2 id="journeyTitle">Изденүүнүн, тажрыйбанын жана <span>өнүгүүнүн</span> жолу</h2>
-    <p class="section-lead">Билим алуудан баштап республикалык сынактарга чейин — эмгек жолумдун негизги белестери.</p>
+    <p class="section-lead">Эмгек жолумдун негизги белестери.</p>
   </div>
   <div class="timeline-legend reveal" aria-hidden="true">
     <span><i class="dot dot--education"></i>Билим</span>
@@ -277,7 +269,7 @@
       <span class="eyebrow">Окутуу методикасы</span>
       <span class="divider"></span>
       <h2 id="methodsTitle">Ар бир сабак — <span>ачылыш</span></h2>
-      <p class="section-lead">Усулдар сабактын максатына, темасына жана окуучулардын жаш өзгөчөлүгүнө жараша тандалат.</p>
+      <p class="section-lead">Усул сабактын максатына жана окуучулардын жашына жараша тандалат.</p>
     </div>
     <div class="method-grid" id="methodGrid"></div>
 
@@ -305,10 +297,26 @@
     <span class="eyebrow">Сабактар жана окуу материалдары</span>
     <span class="divider"></span>
     <h2 id="lessonsTitle">Автордук <span>материалдар</span> жана сабактар</h2>
-    <p class="section-lead">Таркатма материалдар, иш баракчалары жана методикалык топтомдор. Картаны басып, толук маалыматты көрүңүз.</p>
+    <p class="section-lead">Таркатма материалдар, иш баракчалары жана методикалык топтомдор.</p>
   </div>
   <div class="filters reveal" id="lessonFilters" role="group" aria-label="Предмет боюнча чыпкалоо"></div>
   <div class="lesson-grid" id="lessonGrid" aria-live="polite"></div>
+
+  <div class="sub-block reveal">
+    <div class="sub-head">
+      <h3 class="sub-title">Сабак учурунда</h3>
+      <a class="sub-link" href="#gallery" data-gallery-tab="lessons">Бардык сүрөттөр <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="photo-strip" id="lessonPhotos" data-group="lessons"></div>
+  </div>
+
+  <div class="sub-block reveal">
+    <div class="sub-head">
+      <h3 class="sub-title">Сабактан видеолор</h3>
+      <a class="sub-link" href="https://www.youtube.com/@gulzada12" target="_blank" rel="noopener">YouTube каналы <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+    <div class="video-row" id="lessonVideos" data-section="lessons"></div>
+  </div>
 </section>
 
 <!-- ===== G. STUDENTS ===== -->
@@ -327,6 +335,13 @@
         <p class="graduates-note" data-bind="students.note"></p>
       </article>
       <div class="student-grid" id="studentGrid"></div>
+    </div>
+    <div class="sub-block reveal">
+      <div class="sub-head">
+        <h3 class="sub-title">Окуучулар менен</h3>
+        <a class="sub-link" href="#gallery" data-gallery-tab="students">Бардык сүрөттөр <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="photo-strip" id="studentPhotos" data-group="students"></div>
     </div>
   </div>
 </section>
@@ -357,6 +372,11 @@
     </div>
   </div>
 
+  <div class="sub-block reveal">
+    <div class="sub-head"><h3 class="sub-title">Санариптик сынактардан видеолор</h3></div>
+    <div class="video-grid" id="digitalVideos" data-section="digital"></div>
+  </div>
+
   <div class="tool-groups" id="toolGroups"></div>
 </section>
 
@@ -367,10 +387,39 @@
       <span class="eyebrow">Сыйлыктар жана сертификаттар</span>
       <span class="divider"></span>
       <h2 id="awardsTitle">Эмгекке берилген <span>баа</span></h2>
-      <p class="section-lead">2010-жылдан бүгүнкү күнгө чейинки <b data-count="certificates">23</b> сыйлык. Сертификатты чоңойтуп көрүү үчүн басыңыз.</p>
+      <p class="section-lead">2010-жылдан бери <b data-count="certificates">41</b> сыйлык жана сертификат. Документти чоңойтуп окуу үчүн басыңыз.</p>
     </div>
     <div class="filters reveal" id="certFilters" role="group" aria-label="Категория боюнча чыпкалоо"></div>
     <div class="cert-grid" id="certGrid" aria-live="polite"></div>
+
+    <div class="sub-block reveal">
+      <div class="sub-head">
+        <h3 class="sub-title">Сыйлоо учурлары</h3>
+        <a class="sub-link" href="#gallery" data-gallery-tab="awards">Бардык сүрөттөр <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="photo-strip" id="awardPhotos" data-group="awards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section container" id="gallery" aria-labelledby="galleryTitle">
+  <div class="section-head reveal">
+    <span class="eyebrow">Сүрөт галереясы</span>
+    <span class="divider"></span>
+    <h2 id="galleryTitle">Мектеп турмушунан <span>көрүнүштөр</span></h2>
+    <p class="section-lead">Сабактар, иш-чаралар жана кесиптик ишмердүүлүк — <b data-count="gallery.items">96</b> сүрөт.</p>
+  </div>
+  <div class="filters gallery-tabs reveal" id="galleryTabs" role="group" aria-label="Галереянын бөлүмдөрү"></div>
+  <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+  <div class="gallery-more"><button type="button" class="btn secondary" id="galleryMore" hidden>Дагы көрсөтүү</button></div>
+
+  <div class="sub-block reveal">
+    <div class="sub-head">
+      <h3 class="sub-title">Иш-чаралардан видеолор</h3>
+      <a class="sub-link" href="https://www.youtube.com/@gulzada12" target="_blank" rel="noopener">YouTube каналы <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+    <div class="video-row" id="galleryVideos" data-section="gallery"></div>
   </div>
 </section>
 
